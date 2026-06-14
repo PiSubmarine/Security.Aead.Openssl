@@ -51,7 +51,7 @@ namespace PiSubmarine::Security::Aead::Openssl
 
     Error::Api::Result<Api::Ciphertext> Provider::Seal(
         const Api::Key& key,
-        const ::PiSubmarine::Security::Nonce::Api::Nonce& nonce,
+        const ::PiSubmarine::Security::Api::Nonce& nonce,
         const Api::Plaintext& plaintext,
         const Api::AssociatedData& associatedData) const
     {
@@ -138,7 +138,7 @@ namespace PiSubmarine::Security::Aead::Openssl
 
     Error::Api::Result<Api::Plaintext> Provider::Open(
         const Api::Key& key,
-        const ::PiSubmarine::Security::Nonce::Api::Nonce& nonce,
+        const ::PiSubmarine::Security::Api::Nonce& nonce,
         const Api::Ciphertext& ciphertext,
         const Api::AssociatedData& associatedData) const
     {

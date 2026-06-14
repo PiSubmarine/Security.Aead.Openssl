@@ -19,9 +19,9 @@ namespace PiSubmarine::Security::Aead::Openssl
             return key;
         }
 
-        [[nodiscard]] ::PiSubmarine::Security::Nonce::Api::Nonce MakeNonce()
+        [[nodiscard]] ::PiSubmarine::Security::Api::Nonce MakeNonce()
         {
-            ::PiSubmarine::Security::Nonce::Api::Nonce nonce;
+            ::PiSubmarine::Security::Api::Nonce nonce;
             nonce.Value.resize(12);
             for (std::size_t index = 0; index < nonce.Value.size(); ++index)
             {
@@ -52,7 +52,7 @@ namespace PiSubmarine::Security::Aead::Openssl
 
         const auto result = provider.Seal(
             MakeKey(),
-            ::PiSubmarine::Security::Nonce::Api::Nonce{.Value = {std::byte{0x01}}},
+            ::PiSubmarine::Security::Api::Nonce{.Value = {std::byte{0x01}}},
             Api::Plaintext{.Value = {std::byte{0x02}}},
             Api::AssociatedData{});
 

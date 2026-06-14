@@ -9,13 +9,13 @@ namespace PiSubmarine::Security::Aead::Openssl
     public:
         [[nodiscard]] Error::Api::Result<Api::Ciphertext> Seal(
             const Api::Key& key,
-            const ::PiSubmarine::Security::Nonce::Api::Nonce& nonce,
+            const ::PiSubmarine::Security::Api::Nonce& nonce,
             const Api::Plaintext& plaintext,
             const Api::AssociatedData& associatedData) const override;
 
         [[nodiscard]] Error::Api::Result<Api::Plaintext> Open(
             const Api::Key& key,
-            const ::PiSubmarine::Security::Nonce::Api::Nonce& nonce,
+            const ::PiSubmarine::Security::Api::Nonce& nonce,
             const Api::Ciphertext& ciphertext,
             const Api::AssociatedData& associatedData) const override;
     };
